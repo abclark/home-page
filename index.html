@@ -1,52 +1,324 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aubrey Clark</title>
-    <style>
-        body { line-height: 1.4; font-size: 16px; padding: 0 10px; margin: 50px auto; max-width: 650px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aubrey Clark</title>
+<meta name="theme-color" content="#0d0908">
+<link rel="prefetch" href="home.html">
+<style>
+  :root { --gold: #d8b468; color-scheme: dark; }
+  html {
+    min-height: 100%;
+    background: #0d0908 radial-gradient(125% 80% at 50% 0%, #4a241b 0%, #211310 42%, #0d0908 78%) no-repeat;
+  }
+  body {
+    margin: 0;
+    color: var(--gold);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body.struck { overflow: hidden; }
+  main {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 28px 0 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .pillar { width: min(88vw, 400px); container-type: inline-size; }
+  .bell { display: block; border-radius: 10px; touch-action: manipulation; }
+  .bell:focus { outline: none; }
+  .bell:focus-visible { outline: 1px solid rgba(216, 180, 104, .55); outline-offset: 6px; }
+  .bell svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .halo { animation: breathe 4.5s ease-in-out infinite alternate; }
+  .flare { opacity: 0; transition: opacity .6s; }
+  .bell:hover .flare, .bell:focus-visible .flare { opacity: .4; }
+  body.struck .bell .flare { opacity: 1; transition: opacity 2.4s ease-in; }
+  @keyframes breathe { from { opacity: .5; } to { opacity: 1; } }
+
+  .shaft {
+    margin: 0 5%;
+    padding: 36px 20px 40px;
+    padding: 9cqw 5cqw 10cqw;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.5), transparent 6%, transparent 94%, rgba(0,0,0,.55)),
+      linear-gradient(rgba(0,0,0,.6), transparent 12%),
+      linear-gradient(#3e3631, #2b2622);
+  }
+  .inscription {
+    margin: 0 auto;
+    width: fit-content;
+    font-size: 16px;
+    font-size: clamp(12px, 4.1cqw, 18px);
+    line-height: 1.8;
+    letter-spacing: .01em;
+    text-shadow: 0 1px 0 rgba(0,0,0,.75), 0 0 14px rgba(216,180,104,.2);
+  }
+  .inscription span { display: block; padding-left: 1em; text-indent: -1em; }
+  .plinth {
+    height: 18px;
+    height: 4.5cqw;
+    background: linear-gradient(#4a413b, #2a2420);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  .pillar::after {
+    content: "";
+    display: block;
+    height: 26px;
+    margin: 0 -6%;
+    background: radial-gradient(closest-side, rgba(0,0,0,.7), transparent);
+  }
+  .source {
+    margin: 14px 0 0;
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: rgba(216,180,104,.42);
+  }
+  .source cite { font-style: normal; }
+
+  #light { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .dust { position: fixed; top: 0; border-radius: 50%; background: #cdb894; pointer-events: none; opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .halo { animation: none; } }
+</style>
 </head>
 <body>
+<main>
+  <h1 class="sr-only">Aubrey Clark</h1>
+  <div class="pillar">
+    <a class="bell" id="strike" href="home.html" aria-label="Strike the bell">
+      <svg viewBox="0 0 400 250" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="gv" x1="0" y1="48" x2="0" y2="228" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f7de97"/>
+            <stop offset=".55" stop-color="#d1a64e"/>
+            <stop offset="1" stop-color="#8c6421"/>
+          </linearGradient>
+          <linearGradient id="gh" x1="0" x2="1">
+            <stop offset="0" stop-color="#7a581b"/>
+            <stop offset=".32" stop-color="#f4d88d"/>
+            <stop offset=".58" stop-color="#d6ab55"/>
+            <stop offset="1" stop-color="#6c4d16"/>
+          </linearGradient>
+          <radialGradient id="glow">
+            <stop offset="0" stop-color="#f2cd7a" stop-opacity=".4"/>
+            <stop offset=".5" stop-color="#d9994f" stop-opacity=".1"/>
+            <stop offset="1" stop-color="#d9994f" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
 
-<h1>Aubrey Clark</h1>
+        <circle class="halo" cx="200" cy="110" r="118" fill="url(#glow)" pointer-events="none"/>
+        <ellipse class="flare" cx="200" cy="90" rx="260" ry="150" fill="url(#glow)" pointer-events="none"/>
 
-<p>
-<a href="https://github.com/abclark">GitHub</a>
-</p>
+        <!-- top of the pillar -->
+        <polygon points="12,224 388,224 400,234 0,234" fill="#5d544c"/>
+        <rect y="234" width="400" height="16" fill="#463e38"/>
+        <rect y="234" width="400" height="1.2" fill="#776c62"/>
 
-<ul>
-    <li>
-        <a href="https://github.com/abclark/communication_systems">communication_systems</a>
-        <ul>
-            <li><a href="https://github.com/abclark/communication_systems/tree/main/bgp">bgp</a></li>
-            <li><a href="https://github.com/abclark/communication_systems/tree/main/tcp_ip_stack">tcp_ip_stack</a></li>
-            <li><a href="https://github.com/abclark/communication_systems/tree/main/tcp_chat">tcp_chat</a></li>
-            <li><a href="https://github.com/abclark/communication_systems/tree/main/audio_modem">audio_modem</a></li>
-            <li><a href="https://github.com/abclark/communication_systems/tree/main/quic">quic</a></li>
-            <li><a href="https://github.com/abclark/communication_systems/tree/main/bbr">bbr</a></li>
-            <li><a href="https://github.com/abclark/communication_systems/tree/main/protobuf">protobuf</a></li>
-            <li><a href="https://github.com/abclark/communication_systems/tree/main/http3">http3</a></li>
-        </ul>
-    </li>
-    <li><a href="https://github.com/abclark/constrained_birkhoff_von_neumann">constrained_birkhoff_von_neumann</a></li>
-    <li><a href="https://github.com/abclark/probabilistic_serial_mechanism">probabilistic_serial_mechanism</a></li>
-    <li><a href="https://github.com/abclark/cycle_finder">cycle_finder</a></li>
-    <li><a href="thesis.pdf">PhD dissertation</a></li>
-    <li><a href="https://arxiv.org/abs/2103.03911">Contracts for Acquiring Information</a></li>
-    <li><a href="https://arxiv.org/abs/2412.01760">Capacity Constraints in Principal-Agent Problems</a></li>
-    <li><a href="https://arxiv.org/abs/2103.05136">Core Equivalence with Large Agents</a></li>
-    <li><a href="decision-theory-notes.pdf">Decision theory notes</a></li>
-    <li><a href="114_notes.pdf">measure, integration, and Banach spaces — course notes</a></li>
-    <li><a href="course-notes/math-114-psets/">measure, integration, and Banach spaces — problem sets</a></li>
-    <li><a href="teaching/">Teaching</a></li>
-    <li><a href="family-history/james-clark.html">James Clark (1857–1927)</a></li>
-    <li><a href="family-history/marion-clark.html">Marion Nellie Clark (1880–1942)</a></li>
-    <li><a href="family-history/margaret-hinton.html">Margaret Hinton (1911–1994) — <em>Scenes from my Life</em></a></li>
-    <li><a href="family-history/gerald-churchill.html">9 September 1943</a></li>
-    <li><a href="family-history/gerald-innis-churchill.html">Gerald Innis Churchill (1912–1993)</a></li>
-</ul>
+        <!-- the little golden arch -->
+        <g fill="url(#gv)">
+          <rect x="139" y="221" width="18" height="7" rx="1.5"/>
+          <rect x="243" y="221" width="18" height="7" rx="1.5"/>
+          <circle cx="200" cy="54" r="5.5"/>
+        </g>
+        <path d="M148 222V112a52 52 0 0 1 104 0v110" fill="none" stroke="url(#gv)" stroke-width="7"/>
 
+        <!-- the little golden bell, pivoting where it hangs -->
+        <g transform="translate(200 63)"><g id="swing"><g id="quiver"><g transform="translate(-200 -63)">
+          <circle cx="200" cy="67" r="4" fill="none" stroke="#e7c574" stroke-width="2.4"/>
+          <path d="M200 141v11" stroke="#7a5718" stroke-width="2"/>
+          <circle cx="200" cy="154" r="4.2" fill="url(#gh)"/>
+          <path d="M200 71c-12 0-18 8-19 21-1 17-2 31-8 45-3 6-5 10-3 12h60c2-2 0-6-3-12-6-14-7-28-8-45-1-13-7-21-19-21z" fill="url(#gh)"/>
+          <ellipse cx="200" cy="149" rx="31" ry="3.6" fill="#9a7227"/>
+          <path d="M189 79c-3 16-4 37-10 60h5c5-22 6-43 8-60z" fill="#fff" opacity=".28"/>
+        </g></g></g></g>
+
+        <!-- and beside it, a little golden hammer -->
+        <g transform="translate(286 217)"><g id="hammer"><g transform="translate(-286 -217)">
+          <path d="M291 217.5L360 225.5" stroke="#c99f4d" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="361" cy="225.8" r="3.3" fill="#dcb96c"/>
+          <rect x="280" y="206" width="12" height="22" rx="2.5" fill="url(#gh)"/>
+          <path d="M280 209.5h12M280 224.5h12" stroke="#7d5a1c" stroke-width="1.3" opacity=".7"/>
+        </g></g></g>
+      </svg>
+    </a>
+    <div class="shaft">
+      <p class="inscription">
+        <span>Make your choice, adventurous Stranger;</span>
+        <span>Strike the bell and bide the danger,</span>
+        <span>Or wonder, till it drives you mad,</span>
+        <span>What would have followed if you had.</span>
+      </p>
+    </div>
+    <div class="plinth"></div>
+  </div>
+  <p class="source">C. S. Lewis &middot; <cite>The Magician&rsquo;s Nephew</cite></p>
+</main>
+<div id="light" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const link = document.getElementById('strike');
+  const scene = document.querySelector('main');
+  const light = document.getElementById('light');
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canAnimate = typeof Element.prototype.animate === 'function';
+
+  const HAMMER = 760;                    // ms: the hammer lifts and taps
+  const TAP = Math.round(HAMMER * .45);  // the moment it meets the bell
+  const LEAVE = TAP + 2700;              // out into the light
+  let struck = false, timer = 0, audio = null, anims = [];
+
+  const go = () => location.assign(link.href);
+  const play = (el, frames, opts) =>
+    anims.push(el.animate(frames, Object.assign({ fill: 'forwards' }, opts)));
+
+  // A sweet note that, instead of dying away, grows louder; then the hall gives way.
+  function ring() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = audio = new AC();
+    if (ctx.resume) ctx.resume();
+    const t = ctx.currentTime + TAP / 1000;
+    const end = t + (LEAVE - TAP) / 1000;
+    const F = 880;
+
+    const comp = ctx.createDynamicsCompressor();
+    comp.connect(ctx.destination);
+    const out = ctx.createGain();
+    out.connect(comp);
+    out.gain.setValueAtTime(1, t);
+    out.gain.setValueAtTime(1, end - .5);
+    out.gain.linearRampToValueAtTime(0, end);
+
+    const osc = (freq, dest, start, stop) => {
+      const o = ctx.createOscillator();
+      o.frequency.value = freq;
+      o.connect(dest);
+      o.start(start);
+      o.stop(stop);
+    };
+
+    // the tap
+    [[1, .28, 2.4], [2, .14, 1.3], [2.76, .09, .8], [4.07, .05, .45], [5.4, .035, .3]]
+      .forEach(([r, a, d]) => {
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(.0001, t);
+        g.gain.exponentialRampToValueAtTime(a, t + .004);
+        g.gain.exponentialRampToValueAtTime(.0001, t + d);
+        g.connect(out);
+        osc(F * r, g, t, t + d + .05);
+      });
+
+    // the note that will not die away: it swells, beating as it grows
+    const swell = ctx.createGain();
+    swell.gain.setValueAtTime(.0001, t);
+    swell.gain.exponentialRampToValueAtTime(.05, t + .5);
+    swell.gain.exponentialRampToValueAtTime(.2, end - .4);
+    swell.connect(out);
+    [[F, 1], [F + 2.5, .8], [2 * F, .3], [2 * F + 4, .22], [F / 2, .35]].forEach(([f, a]) => {
+      const g = ctx.createGain();
+      g.gain.value = a;
+      g.connect(swell);
+      osc(f, g, t, end + .05);
+    });
+
+    // and under it, the rumble of the roof
+    const n = Math.floor(ctx.sampleRate * 2);
+    const buf = ctx.createBuffer(1, n, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0, b = 0; i < n; i++) {
+      b = (b + .02 * (Math.random() * 2 - 1)) / 1.02;
+      data[i] = b * 3.5;
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buf;
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 160;
+    const rumble = ctx.createGain();
+    rumble.gain.setValueAtTime(.0001, t + 1.1);
+    rumble.gain.exponentialRampToValueAtTime(.9, end - .3);
+    noise.connect(lp);
+    lp.connect(rumble);
+    rumble.connect(out);
+    noise.start(t + 1.1);
+    noise.stop(end + .05);
+  }
+
+  function tremble() {
+    const frames = [];
+    for (let i = 0, n = 40; i <= n; i++) {
+      const a = .4 + 7 * (i / n) ** 2;
+      const x = (Math.random() * 2 - 1) * a, y = (Math.random() * 2 - 1) * a * .6;
+      frames.push({ transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)` });
+    }
+    return frames;
+  }
+
+  function dust() {
+    for (let i = 0; i < 28; i++) {
+      const d = document.createElement('i');
+      const s = (1 + Math.random() * 2.5).toFixed(1);
+      d.className = 'dust';
+      d.style.cssText = `left:${(Math.random() * 100).toFixed(1)}vw;width:${s}px;height:${s}px`;
+      document.body.appendChild(d);
+      const fall = (60 + Math.random() * 50).toFixed(0);
+      play(d, [
+        { transform: 'translateY(-10px)', opacity: 0 },
+        { transform: 'translateY(4vh)', opacity: .8, offset: .1 },
+        { transform: `translateY(${fall}vh)`, opacity: 0 }
+      ], { duration: 900 + Math.random() * 900, delay: TAP + 1100 + Math.random() * 1400, easing: 'cubic-bezier(.4,0,1,1)' });
+    }
+  }
+
+  link.addEventListener('click', e => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (struck || !canAnimate) return go();
+    struck = true;
+    document.body.classList.add('struck');
+    try { ring(); } catch (_) {}
+
+    if (!reduce) {
+      play($('hammer'), [
+        { transform: 'translate(0px, 0px) rotate(0deg)', easing: 'ease-out' },
+        { transform: 'translate(-24px, -89px) rotate(-38deg)', offset: .33, easing: 'ease-in' },
+        { transform: 'translate(-51px, -77px) rotate(-12deg)', offset: .45, easing: 'ease-out' },
+        { transform: 'translate(-38px, -84px) rotate(-26deg)', offset: .58, easing: 'ease-in-out' },
+        { transform: 'translate(0px, 0px) rotate(0deg)' }
+      ], { duration: HAMMER });
+      play($('swing'), [0, 9, -7, 5, -3, 1.5, 0].map((deg, i, all) => ({
+        transform: `rotate(${deg}deg)`, offset: i / (all.length - 1), easing: 'ease-in-out'
+      })), { duration: 2200, delay: TAP });
+      play($('quiver'), [{ transform: 'rotate(.7deg)' }, { transform: 'rotate(-.7deg)' }],
+        { duration: 60, delay: TAP + 500, iterations: Infinity, direction: 'alternate' });
+      play(scene, tremble(), { duration: LEAVE - TAP - 900, delay: TAP + 900 });
+      dust();
+    }
+    play(light, [{ opacity: 0 }, { opacity: 1 }], { duration: 650, delay: LEAVE - 700, easing: 'ease-in' });
+    timer = setTimeout(go, LEAVE);
+  });
+
+  // Coming back with the Back button: the hall is as it was.
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    clearTimeout(timer);
+    anims.forEach(a => a.cancel());
+    anims = [];
+    document.querySelectorAll('.dust').forEach(d => d.remove());
+    document.body.classList.remove('struck');
+    if (audio) { audio.close(); audio = null; }
+    struck = false;
+  });
+})();
+</script>
 </body>
 </html>
